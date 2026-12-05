@@ -313,4 +313,23 @@ const trades = [
     {id: 303, date: "2026-11-30", asset: "NASDAQ", dir: "VENTA", pips: 150, status: "Ganada"},
     {id: 304, date: "2026-11-30", asset: "NASDAQ", dir: "VENTA", pips: -150, status: "Perdida"},
     {id: 305, date: "2026-11-30", asset: "NASDAQ", dir: "VENTA", pips: 100, status: "Ganada"},
+    // Diciembre 2026 — Martes 1 Diciembre 2026
+    {id: 306, date: "2026-12-01", asset: "ORO", dir: "VENTA", pips: 0, status: "Break Even"},
+    {id: 307, date: "2026-12-01", asset: "NASDAQ", dir: "COMPRA", pips: -100, status: "Perdida"},
+    {id: 308, date: "2026-12-01", asset: "NASDAQ", dir: "COMPRA", pips: -100, status: "Perdida"},
+    {id: 309, date: "2026-12-01", asset: "ORO", dir: "COMPRA", pips: 100, status: "Ganada"},
+    {id: 310, date: "2026-12-01", asset: "ORO", dir: "COMPRA", pips: -160, status: "Perdida"},
+    {id: 311, date: "2026-12-01", asset: "NASDAQ", dir: "VENTA", pips: -160, status: "Perdida"},
+    {id: 312, date: "2026-12-01", asset: "NASDAQ", dir: "VENTA", pips: 0, status: "Break Even"},
+    // Miércoles 2 Diciembre 2026
+    {id: 313, date: "2026-12-02", asset: "ORO", dir: "COMPRA", pips: 0, status: "Break Even"},
+    {id: 314, date: "2026-12-02", asset: "ORO", dir: "VENTA", pips: -150, status: "Perdida"},
+    {id: 315, date: "2026-12-02", asset: "NASDAQ", dir: "VENTA", pips: -160, status: "Perdida"},
+    // Jueves 3 Diciembre 2026
+    {id: 316, date: "2026-12-03", asset: "ORO", dir: "VENTA", pips: -150, status: "Perdida"},
+    {id: 317, date: "2026-12-03", asset: "ORO", dir: "VENTA", pips: -150, status: "Perdida"},
+    {id: 318, date: "2026-12-03", asset: "NASDAQ", dir: "COMPRA", pips: 300, status: "Ganada"},
+    // Viernes 4 Diciembre 2026
+    {id: 319, date: "2026-12-04", asset: "NASDAQ", dir: "VENTA", pips: -50, status: "Perdida"},
+    {id: 320, date: "2026-12-04", asset: "NASDAQ", dir: "COMPRA", pips: -150, status: "Perdida"},
 ];
