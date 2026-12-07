@@ -1,4 +1,4 @@
-const trades = [
+window.trades = [
     // Agosto - Septiembre 2026
     {id: 1, date: "2026-08-28", asset: "ORO", dir: "COMPRA", pips: 110, status: "Ganada"},
     {id: 2, date: "2026-08-28", asset: "NASDAQ", dir: "VENTA", pips: 150, status: "Ganada"},
@@ -331,5 +331,5 @@ const trades = [
     {id: 318, date: "2026-12-03", asset: "NASDAQ", dir: "COMPRA", pips: 300, status: "Ganada"},
     // Viernes 4 Diciembre 2026
     {id: 319, date: "2026-12-04", asset: "NASDAQ", dir: "VENTA", pips: -50, status: "Perdida"},
-    {id: 320, date: "2026-12-04", asset: "NASDAQ", dir: "COMPRA", pips: -150, status: "Perdida"},
+    {id: 320, date: "2026-12-04", asset: "NASDAQ", dir: "COMPRA", pips: -150, status: "Perdida"}
 ];
