@@ -56,7 +56,7 @@
             <span class="px-3 py-1 bg-green-950 border border-green-600 text-green-400 text-xs font-bold rounded-full flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> ESTADO: RENTABLE
             </span>
-            <span class="text-xs text-gray-400 border border-gray-700 px-3 py-1 rounded-full" id="period-badge">Noviembre 2026</span>
+            <span class="text-xs text-gray-400 border border-gray-700 px-3 py-1 rounded-full" id="period-badge">Cargando...</span>
         </div>
     </header>
 
@@ -67,9 +67,6 @@
         </label>
         <select id="month-dropdown" class="month-select" onchange="setFilter(this.value)">
             <option value="ALL">🌐 GENERAL (TODO)</option>
-            <option value="2026-11" selected>🗓️ NOVIEMBRE 2026 (EN CURSO)</option>
-            <option value="2026-10">🗓️ OCTUBRE 2026</option>
-            <option value="2026-09">🗓️ SEPTIEMBRE 2026 (28 Ago - 30 Sep)</option>
         </select>
     </section>
 
@@ -285,8 +282,82 @@
 
     <!-- Lógica del Dashboard -->
     <script>
-        let currentFilter = '2026-11';
+        const MONTH_NAMES_ES = {
+            '01': 'ENERO',
+            '02': 'FEBRERO',
+            '03': 'MARZO',
+            '04': 'ABRIL',
+            '05': 'MAYO',
+            '06': 'JUNIO',
+            '07': 'JULIO',
+            '08': 'AGOSTO',
+            '09': 'SEPTIEMBRE',
+            '10': 'OCTUBRE',
+            '11': 'NOVIEMBRE',
+            '12': 'DICIEMBRE'
+        };
+
+        const BADGE_NAMES_ES = {
+            '01': 'Enero',
+            '02': 'Febrero',
+            '03': 'Marzo',
+            '04': 'Abril',
+            '05': 'Mayo',
+            '06': 'Junio',
+            '07': 'Julio',
+            '08': 'Agosto',
+            '09': 'Septiembre',
+            '10': 'Octubre',
+            '11': 'Noviembre',
+            '12': 'Diciembre'
+        };
+
+        let currentFilter = 'ALL';
         let sessionChart = null;
+
+        function getPeriodLabel(key, isBadge = false) {
+            if (key === 'ALL') {
+                return isBadge ? 'Histórico Completo' : '🌐 GENERAL (TODO)';
+            }
+            if (key === '2026-09') {
+                return isBadge
+                    ? '28 Ago - 30 Sep 2026'
+                    : '🗓️ SEPTIEMBRE 2026 (28 Ago - 30 Sep)';
+            }
+            const [year, month] = key.split('-');
+            const monthUpper = MONTH_NAMES_ES[month] || month;
+            const monthTitle = BADGE_NAMES_ES[month] || month;
+            return isBadge ? `${monthTitle} ${year}` : `🗓️ ${monthUpper} ${year}`;
+        }
+
+        function populateMonthDropdown() {
+            const dropdown = document.getElementById('month-dropdown');
+            const sourceTrades = Array.isArray(window.trades) ? window.trades : [];
+            const keysSet = new Set();
+
+            sourceTrades.forEach(t => {
+                if (!t || typeof t.date !== 'string' || t.date.length < 7) return;
+                if (t.date >= '2026-08-28' && t.date <= '2026-09-30') {
+                    keysSet.add('2026-09');
+                } else {
+                    keysSet.add(t.date.slice(0, 7));
+                }
+            });
+
+            // Orden descendente: el mes más reciente queda primero
+            const sortedKeys = Array.from(keysSet).sort((a, b) => b.localeCompare(a));
+
+            dropdown.innerHTML = `<option value="ALL">🌐 GENERAL (TODO)</option>`;
+            sortedKeys.forEach((key, index) => {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = getPeriodLabel(key, false);
+                if (index === 0) option.selected = true;
+                dropdown.appendChild(option);
+            });
+
+            currentFilter = sortedKeys.length > 0 ? sortedKeys[0] : 'ALL';
+        }
 
         function setFilter(filter) {
             currentFilter = filter;
@@ -294,11 +365,12 @@
         }
 
         function filterTrades() {
-            if (currentFilter === 'ALL') return trades;
+            const sourceTrades = Array.isArray(window.trades) ? window.trades : [];
+            if (currentFilter === 'ALL') return sourceTrades;
             if (currentFilter === '2026-09') {
-                return trades.filter(t => t.date >= '2026-08-28' && t.date <= '2026-09-30');
+                return sourceTrades.filter(t => t.date >= '2026-08-28' && t.date <= '2026-09-30');
             }
-            return trades.filter(t => t.date.startsWith(currentFilter));
+            return sourceTrades.filter(t => t.date.startsWith(currentFilter));
         }
 
         function renderDashboard() {
@@ -398,11 +470,7 @@
             document.getElementById('dir-sell-pips').innerHTML = `${sellPips >= 0 ? '+' : ''}${sellPips.toLocaleString()} pips <span class="text-xs text-gray-400">(${sellWR}% WR)</span>`;
             document.getElementById('dir-sell-pips').className = sellPips >= 0 ? "accent-green font-bold" : "accent-red font-bold";
 
-            const badge = document.getElementById('period-badge');
-            if (currentFilter === 'ALL') badge.innerText = 'Histórico Completo';
-            else if (currentFilter === '2026-09') badge.innerText = '28 Ago - 30 Sep 2026';
-            else if (currentFilter === '2026-10') badge.innerText = 'Octubre 2026';
-            else if (currentFilter === '2026-11') badge.innerText = 'Noviembre 2026';
+            document.getElementById('period-badge').innerText = getPeriodLabel(currentFilter, true);
 
             const sessionDates = Object.keys(sessionMap).sort();
             let posDays = 0, negDays = 0;
@@ -554,6 +622,7 @@
             });
         }
 
+        populateMonthDropdown();
         renderDashboard();
     </script>
 </body>
