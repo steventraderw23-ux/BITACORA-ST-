@@ -343,5 +343,8 @@ window.trades = [
     {id: 327, date: "2026-12-08", asset: "NASDAQ", dir: "VENTA", pips: 100, status: "Ganada"},
     // Miércoles 9 Diciembre 2026
     {id: 328, date: "2026-12-09", asset: "ORO", dir: "COMPRA", pips: 150, status: "Ganada"},
-    {id: 329, date: "2026-12-09", asset: "ORO", dir: "COMPRA", pips: 150, status: "Ganada"}
+    {id: 329, date: "2026-12-09", asset: "ORO", dir: "COMPRA", pips: 150, status: "Ganada"},
+    // Jueves 10 Diciembre 2026
+    {id: 330, date: "2026-12-10", asset: "ORO", dir: "VENTA", pips: 200, status: "Ganada"},
+    {id: 331, date: "2026-12-10", asset: "NASDAQ", dir: "VENTA", pips: 300, status: "Ganada"}
 ];
