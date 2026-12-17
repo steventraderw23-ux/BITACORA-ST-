@@ -356,5 +356,12 @@ window.trades = [
     {id: 337, date: "2026-12-11", asset: "NASDAQ", dir: "VENTA", pips: -100, status: "Perdida"},
     // Lunes 14 Diciembre 2026
     {id: 338, date: "2026-12-14", asset: "ORO", dir: "VENTA", pips: -150, status: "Perdida"},
-    {id: 339, date: "2026-12-14", asset: "NASDAQ", dir: "VENTA", pips: 350, status: "Ganada"}
+    {id: 339, date: "2026-12-14", asset: "NASDAQ", dir: "VENTA", pips: 350, status: "Ganada"},
+    // Martes 15 Diciembre 2026
+    {id: 340, date: "2026-12-15", asset: "ORO", dir: "VENTA", pips: 150, status: "Ganada"},
+    {id: 341, date: "2026-12-15", asset: "ORO", dir: "COMPRA", pips: -50, status: "Perdida"},
+    // Miércoles 16 Diciembre 2026
+    {id: 342, date: "2026-12-16", asset: "ORO", dir: "VENTA", pips: 160, status: "Ganada"},
+    {id: 343, date: "2026-12-16", asset: "NASDAQ", dir: "COMPRA", pips: -165, status: "Perdida"},
+    {id: 344, date: "2026-12-16", asset: "NASDAQ", dir: "COMPRA", pips: 350, status: "Ganada"}
 ];
